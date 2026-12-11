@@ -1,5 +1,5 @@
 # [Context Engineering](https://tranngocminh.github.io/applied-ai-lab-001/index.html)
-# PROMT A (rompt Engineering)
+# PROMT A (Prompt Engineering)
 Tạo ứng dụng frontend quản lý yêu cầu khách hàng cho Code-Let bằng HTML, CSS và JavaScript. Có danh sách khách hàng, loại dịch vụ, kinh phí dự kiến, trạng thái xử lý, chức năng tìm kiếm và lọc. Sử dụng dữ liệu mô phỏng, không cần backend. Hỗ trợ tiếng Việt và responsive. Kết quả sản phẩm trong **experiment-A**
 # PROMT B (Context Engineering)
 Thực hiện nhiệm vụ theo quy trình Context Engineering. Đọc đầy đủ tài liệu dự án và ba skill TasteSkill, Hallmark, UnSlop đã cung cấp.
