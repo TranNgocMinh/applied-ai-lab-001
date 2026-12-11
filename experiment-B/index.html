@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sổ theo dõi yêu cầu dịch vụ Code-Let với dữ liệu mô phỏng.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <title>Quản lý yêu cầu khách hàng | Code-Let</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <span class="wordmark">Code-Let</span>
+      <span class="header-note">Dữ liệu mô phỏng</span>
+    </div>
+  </header>
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="page-heading">
+      <h1>Quản lý yêu cầu khách hàng</h1>
+      <p>Tra cứu yêu cầu dịch vụ, kinh phí dự kiến và trạng thái xử lý.</p>
+    </div>
+    <section class="filter-section" aria-labelledby="filter-title">
+      <h2 id="filter-title">Tìm kiếm và lọc</h2>
+      <fieldset id="filters" disabled>
+        <legend class="sr-only">Điều kiện tìm kiếm và lọc</legend>
+        <div class="filter-grid">
+          <div class="field search-field">
+            <label for="search">Tên khách hàng hoặc mã yêu cầu</label>
+            <input id="search" type="search" placeholder="Ví dụ: CL-001" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="service">Loại dịch vụ</label>
+            <select id="service">
+              <option value="">Tất cả dịch vụ</option>
+              <option>Thiết kế website</option>
+              <option>Bảo trì website</option>
+              <option>Xây dựng ứng dụng web</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="status">Trạng thái</label>
+            <select id="status">
+              <option value="">Tất cả trạng thái</option>
+              <option>Mới</option>
+              <option>Đang xử lý</option>
+              <option>Hoàn thành</option>
+            </select>
+          </div>
+          <button id="reset" type="button">Đặt lại bộ lọc</button>
+        </div>
+      </fieldset>
+      <noscript><p>JavaScript đang tắt. Bạn vẫn có thể đọc danh sách, nhưng không thể tìm kiếm hoặc lọc.</p></noscript>
+    </section>
+    <section class="request-section" aria-labelledby="list-title">
+      <div class="list-heading">
+        <h2 id="list-title">Danh sách yêu cầu</h2>
+        <p id="result-count" role="status" aria-live="polite" aria-atomic="true">Hiển thị 10/10 yêu cầu</p>
+      </div>
+      <div class="table-shell">
+        <table id="requests" role="table" aria-labelledby="list-title">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th id="h-id" scope="col" role="columnheader">Mã yêu cầu</th>
+              <th id="h-name" scope="col" role="columnheader">Khách hàng</th>
+              <th id="h-service" scope="col" role="columnheader">Loại dịch vụ</th>
+              <th id="h-budget" scope="col" role="columnheader" class="money">Kinh phí dự kiến (VND)</th>
+              <th id="h-status" scope="col" role="columnheader">Trạng thái</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <td role="cell" headers="h-id" class="request-id"><span class="mobile-label" aria-hidden="true">Mã yêu cầu</span><span class="value">CL-001</span></td>
+              <td role="cell" headers="h-name" class="customer"><span class="mobile-label" aria-hidden="true">Khách hàng</span><span class="value">Nguyễn Minh An</span></td>
+              <td role="cell" headers="h-service" class="service-cell"><span class="mobile-label" aria-hidden="true">Loại dịch vụ</span><span class="value">Thiết kế website</span></td>
+              <td role="cell" headers="h-budget" class="money"><span class="mobile-label" aria-hidden="true">Kinh phí dự kiến</span><span class="value">4.500.000 ₫</span></td>
+              <td role="cell" headers="h-status" class="status-cell"><span class="mobile-label" aria-hidden="true">Trạng thái</span><span class="value"><span class="status status-new">Mới</span></span></td>
+            </tr>
+            <tr role="row">
+              <td role="cell" headers="h-id" class="request-id"><span class="mobile-label" aria-hidden="true">Mã yêu cầu</span><span class="value">CL-002</span></td>
+              <td role="cell" headers="h-name" class="customer"><span class="mobile-label" aria-hidden="true">Khách hàng</span><span class="value">Lê Thảo Vy</span></td>
+              <td role="cell" headers="h-service" class="service-cell"><span class="mobile-label" aria-hidden="true">Loại dịch vụ</span><span class="value">Thiết kế website</span></td>
+              <td role="cell" headers="h-budget" class="money"><span class="mobile-label" aria-hidden="true">Kinh phí dự kiến</span><span class="value">3.500.000 ₫</span></td>
+              <td role="cell" headers="h-status" class="status-cell"><span class="mobile-label" aria-hidden="true">Trạng thái</span><span class="value"><span class="status status-progress">Đang xử lý</span></span></td>
+            </tr>
+            <tr role="row">
+              <td role="cell" headers="h-id" class="request-id"><span class="mobile-label" aria-hidden="true">Mã yêu cầu</span><span class="value">CL-003</span></td>
+              <td role="cell" headers="h-name" class="customer"><span class="mobile-label" aria-hidden="true">Khách hàng</span><span class="value">Đặng Hoàng Phúc</span></td>
+              <td role="cell" headers="h-service" class="service-cell"><span class="mobile-label" aria-hidden="true">Loại dịch vụ</span><span class="value">Xây dựng ứng dụng web</span></td>
+              <td role="cell" headers="h-budget" class="money"><span class="mobile-label" aria-hidden="true">Kinh phí dự kiến</span><span class="value">8.500.000 ₫</span></td>
+              <td role="cell" headers="h-status" class="status-cell"><span class="mobile-label" aria-hidden="true">Trạng thái</span><span class="value"><span class="status status-progress">Đang xử lý</span></span></td>
+            </tr>
+            <tr role="row">
+              <td role="cell" headers="h-id" class="request-id"><span class="mobile-label" aria-hidden="true">Mã yêu cầu</span><span class="value">CL-004</span></td>
+              <td role="cell" headers="h-name" class="customer"><span class="mobile-label" aria-hidden="true">Khách hàng</span><span class="value">Bùi Ngọc Mai</span></td>
+              <td role="cell" headers="h-service" class="service-cell"><span class="mobile-label" aria-hidden="true">Loại dịch vụ</span><span class="value">Bảo trì website</span></td>
+              <td role="cell" headers="h-budget" class="money"><span class="mobile-label" aria-hidden="true">Kinh phí dự kiến</span><span class="value">1.500.000 ₫</span></td>
+              <td role="cell" headers="h-status" class="status-cell"><span class="mobile-label" aria-hidden="true">Trạng thái</span><span class="value"><span class="status status-progress">Đang xử lý</span></span></td>
+            </tr>
+            <tr role="row">
+              <td role="cell" headers="h-id" class="request-id"><span class="mobile-label" aria-hidden="true">Mã yêu cầu</span><span class="value">CL-005</span></td>
+              <td role="cell" headers="h-name" class="customer"><span class="mobile-label" aria-hidden="true">Khách hàng</span><span class="value">Trần Gia Huy</span></td>
+              <td role="cell" headers="h-service" class="service-cell"><span class="mobile-label" aria-hidden="true">Loại dịch vụ</span><span class="value">Xây dựng ứng dụng web</span></td>
+              <td role="cell" headers="h-budget" class="money"><span class="mobile-label" aria-hidden="true">Kinh phí dự kiến</span><span class="value">6.800.000 ₫</span></td>
+              <td role="cell" headers="h-status" class="status-cell"><span class="mobile-label" aria-hidden="true">Trạng thái</span><span class="value"><span class="status status-new">Mới</span></span></td>
+            </tr>
+            <tr role="row">
+              <td role="cell" headers="h-id" class="request-id"><span class="mobile-label" aria-hidden="true">Mã yêu cầu</span><span class="value">CL-006</span></td>
+              <td role="cell" headers="h-name" class="customer"><span class="mobile-label" aria-hidden="true">Khách hàng</span><span class="value">Hoàng Khánh Linh</span></td>
+              <td role="cell" headers="h-service" class="service-cell"><span class="mobile-label" aria-hidden="true">Loại dịch vụ</span><span class="value">Thiết kế website</span></td>
+              <td role="cell" headers="h-budget" class="money"><span class="mobile-label" aria-hidden="true">Kinh phí dự kiến</span><span class="value">4.200.000 ₫</span></td>
+              <td role="cell" headers="h-status" class="status-cell"><span class="mobile-label" aria-hidden="true">Trạng thái</span><span class="value"><span class="status status-done">Hoàn thành</span></span></td>
+            </tr>
+            <tr role="row">
+              <td role="cell" headers="h-id" class="request-id"><span class="mobile-label" aria-hidden="true">Mã yêu cầu</span><span class="value">CL-007</span></td>
+              <td role="cell" headers="h-name" class="customer"><span class="mobile-label" aria-hidden="true">Khách hàng</span><span class="value">Đỗ Thanh Bình</span></td>
+              <td role="cell" headers="h-service" class="service-cell"><span class="mobile-label" aria-hidden="true">Loại dịch vụ</span><span class="value">Xây dựng ứng dụng web</span></td>
+              <td role="cell" headers="h-budget" class="money"><span class="mobile-label" aria-hidden="true">Kinh phí dự kiến</span><span class="value">7.900.000 ₫</span></td>
+              <td role="cell" headers="h-status" class="status-cell"><span class="mobile-label" aria-hidden="true">Trạng thái</span><span class="value"><span class="status status-progress">Đang xử lý</span></span></td>
+            </tr>
+            <tr role="row">
+              <td role="cell" headers="h-id" class="request-id"><span class="mobile-label" aria-hidden="true">Mã yêu cầu</span><span class="value">CL-008</span></td>
+              <td role="cell" headers="h-name" class="customer"><span class="mobile-label" aria-hidden="true">Khách hàng</span><span class="value">Phạm Thu Hà</span></td>
+              <td role="cell" headers="h-service" class="service-cell"><span class="mobile-label" aria-hidden="true">Loại dịch vụ</span><span class="value">Bảo trì website</span></td>
+              <td role="cell" headers="h-budget" class="money"><span class="mobile-label" aria-hidden="true">Kinh phí dự kiến</span><span class="value">1.200.000 ₫</span></td>
+              <td role="cell" headers="h-status" class="status-cell"><span class="mobile-label" aria-hidden="true">Trạng thái</span><span class="value"><span class="status status-done">Hoàn thành</span></span></td>
+            </tr>
+            <tr role="row">
+              <td role="cell" headers="h-id" class="request-id"><span class="mobile-label" aria-hidden="true">Mã yêu cầu</span><span class="value">CL-009</span></td>
+              <td role="cell" headers="h-name" class="customer"><span class="mobile-label" aria-hidden="true">Khách hàng</span><span class="value">Vũ Hải Yến</span></td>
+              <td role="cell" headers="h-service" class="service-cell"><span class="mobile-label" aria-hidden="true">Loại dịch vụ</span><span class="value">Thiết kế website</span></td>
+              <td role="cell" headers="h-budget" class="money"><span class="mobile-label" aria-hidden="true">Kinh phí dự kiến</span><span class="value">5.500.000 ₫</span></td>
+              <td role="cell" headers="h-status" class="status-cell"><span class="mobile-label" aria-hidden="true">Trạng thái</span><span class="value"><span class="status status-new">Mới</span></span></td>
+            </tr>
+            <tr role="row">
+              <td role="cell" headers="h-id" class="request-id"><span class="mobile-label" aria-hidden="true">Mã yêu cầu</span><span class="value">CL-010</span></td>
+              <td role="cell" headers="h-name" class="customer"><span class="mobile-label" aria-hidden="true">Khách hàng</span><span class="value">Võ Quốc Nam</span></td>
+              <td role="cell" headers="h-service" class="service-cell"><span class="mobile-label" aria-hidden="true">Loại dịch vụ</span><span class="value">Xây dựng ứng dụng web</span></td>
+              <td role="cell" headers="h-budget" class="money"><span class="mobile-label" aria-hidden="true">Kinh phí dự kiến</span><span class="value">6.200.000 ₫</span></td>
+              <td role="cell" headers="h-status" class="status-cell"><span class="mobile-label" aria-hidden="true">Trạng thái</span><span class="value"><span class="status status-done">Hoàn thành</span></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div id="empty" class="empty" hidden>
+          <h3>Không tìm thấy yêu cầu phù hợp</h3>
+          <p>Thử tên, mã yêu cầu khác hoặc đặt lại bộ lọc.</p>
+        </div>
+      </div>
+      <p class="data-note">Tất cả tên khách hàng và kinh phí trong danh sách là dữ liệu mô phỏng, không phải hồ sơ hay báo giá thực tế.</p>
+    </section>
+  </main>
+</body>
+</html>
