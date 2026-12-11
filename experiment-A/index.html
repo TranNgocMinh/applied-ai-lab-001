@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b3b"><title>Code-Let | Quản lý yêu cầu</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="Code-Let, trang quản lý"><span class="brand-mark" aria-hidden="true">&lt;/&gt;</span><span><strong>code-let<span class="brand-dot">.</span></strong><small>WORKSPACE</small></span></a>
+    <div class="nav-label">KHÔNG GIAN LÀM VIỆC</div>
+    <nav aria-label="Điều hướng"><button class="nav-item active" data-view="all"><span aria-hidden="true">▦</span> Tổng quan yêu cầu</button><button class="nav-item" data-view="new"><span aria-hidden="true">◉</span> Yêu cầu mới <span class="nav-count" id="newCount">0</span></button><button class="nav-item" data-view="active"><span aria-hidden="true">◷</span> Đang xử lý</button><button class="nav-item" data-view="done"><span aria-hidden="true">✓</span> Đã hoàn thành</button></nav>
+    <div class="sidebar-bottom"><div class="demo-info"><span class="demo-dot"></span><div><strong>Chế độ mô phỏng</strong><small>Dữ liệu lưu trên trình duyệt</small></div></div><a class="site-link" href="https://code-let.com" target="_blank" rel="noopener noreferrer">code-let.com <span aria-hidden="true">↗</span></a></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="breadcrumb"><button class="menu-toggle" id="menuToggle" aria-label="Mở hoặc đóng điều hướng" aria-expanded="false" aria-controls="sidebar">☰</button><span>Code-Let</span><span class="crumb-divider">/</span><strong>Khách hàng</strong></div><div class="profile"><span class="avatar">CL</span><span><strong>Quản trị viên</strong><small>Không gian nội bộ</small></span></div></header>
+    <div class="content">
+      <div class="page-heading"><div><div class="eyebrow">CLIENT MANAGEMENT</div><h1>Yêu cầu khách hàng</h1><p>Tiếp nhận, theo dõi và quản lý các cơ hội dự án của Code-Let.</p></div><button class="btn primary" id="addBtn"><span aria-hidden="true">＋</span> Thêm yêu cầu</button></div>
+      <section class="stats" aria-label="Thống kê tổng quan">
+        <article class="stat"><div class="stat-top"><span>Tổng yêu cầu</span><span class="stat-icon neutral" aria-hidden="true">▦</span></div><strong id="statTotal">0</strong><small>Tất cả khách hàng</small></article>
+        <article class="stat"><div class="stat-top"><span>Yêu cầu mới</span><span class="stat-icon blue" aria-hidden="true">◉</span></div><strong id="statNew">0</strong><small>Chờ tiếp nhận</small></article>
+        <article class="stat"><div class="stat-top"><span>Đang xử lý</span><span class="stat-icon amber" aria-hidden="true">◷</span></div><strong id="statActive">0</strong><small>Tư vấn, báo giá, triển khai</small></article>
+        <article class="stat budget-stat"><div class="stat-top"><span>Tổng kinh phí dự kiến</span><span class="stat-icon green" aria-hidden="true">₫</span></div><strong id="statBudget">0 ₫</strong><small>Toàn bộ yêu cầu</small></article>
+      </section>
+      <section class="panel" aria-labelledby="listTitle">
+        <div class="panel-heading"><div><h2 id="listTitle">Danh sách yêu cầu</h2><p id="resultText" aria-live="polite"></p></div><button class="btn secondary small" id="resetDemo" title="Khôi phục dữ liệu mẫu">↻ Dữ liệu mẫu</button></div>
+        <div class="filters"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" id="searchInput" placeholder="Tìm tên, email, mã yêu cầu..." aria-label="Tìm kiếm yêu cầu"></label><label class="filter-field"><span class="sr-only">Loại dịch vụ</span><select id="serviceFilter"><option value="all">Tất cả dịch vụ</option></select></label><label class="filter-field"><span class="sr-only">Trạng thái xử lý</span><select id="statusFilter"><option value="all">Tất cả trạng thái</option></select></label><button class="btn ghost small" id="clearFilters">Xóa bộ lọc</button></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Khách hàng</th><th scope="col">Dịch vụ / Yêu cầu</th><th scope="col"><button class="sort-btn" id="budgetSort">Kinh phí <span id="sortMark">↕</span></button></th><th scope="col">Trạng thái</th><th scope="col">Ngày tiếp nhận</th><th scope="col"><span class="sr-only">Thao tác</span></th></tr></thead><tbody id="requestRows"></tbody></table></div>
+        <div class="empty" id="emptyState" hidden><span aria-hidden="true">⌕</span><h3>Không tìm thấy yêu cầu</h3><p>Thử đổi từ khóa hoặc xóa bộ lọc.</p><button class="btn secondary" id="emptyReset">Xóa bộ lọc</button></div>
+        <div class="panel-footer"><span id="footerCount"></span><span>Đơn vị: VNĐ</span></div>
+      </section>
+      <footer class="main-footer"><span>© Code-Let · Client Workspace</span><span>Phiên bản demo · HTML / CSS / JavaScript</span></footer>
+    </div>
+  </main>
+</div>
+<dialog id="requestDialog" aria-labelledby="dialogTitle"><form id="requestForm"><div class="dialog-heading"><div><div class="eyebrow">CODE-LET WORKSPACE</div><h2 id="dialogTitle">Thêm yêu cầu</h2></div><button type="button" class="icon-btn" id="closeDialog" aria-label="Đóng">×</button></div><div class="dialog-body"><div class="form-grid"><label>Tên khách hàng <span>*</span><input name="customer" required maxlength="100" placeholder="Ví dụ: Nguyễn Văn An"></label><label>Email<input name="email" type="email" maxlength="150" placeholder="email@example.com"></label><label>Điện thoại<input name="phone" type="tel" maxlength="40" placeholder="Số điện thoại"></label><label>Loại dịch vụ <span>*</span><select name="service" required id="formService"></select></label><label class="full">Tiêu đề yêu cầu <span>*</span><input name="title" required maxlength="160" placeholder="Ví dụ: Website giới thiệu cửa hàng"></label><label>Kinh phí dự kiến (VNĐ) <span>*</span><input name="budget" type="number" min="0" max="999999999999" step="1" required placeholder="5000000"></label><label>Trạng thái <span>*</span><select name="status" required id="formStatus"></select></label><label>Ngày tiếp nhận <span>*</span><input name="date" type="date" required></label><label class="full">Ghi chú<textarea name="note" rows="3" maxlength="2000" placeholder="Mục tiêu, phạm vi, thời hạn, thông tin bổ sung..."></textarea></label></div></div><div class="dialog-footer"><button type="button" class="btn danger" id="deleteBtn" hidden>Xóa yêu cầu</button><div class="dialog-actions"><button type="button" class="btn secondary" id="cancelDialog">Hủy</button><button type="submit" class="btn primary">Lưu yêu cầu</button></div></div></form></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body></html>
