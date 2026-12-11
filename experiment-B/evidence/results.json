@@ -1,0 +1,82 @@
+{
+  "TC01": {
+    "result": "PASS",
+    "evidence": "10 rows; ['CL-001', 'CL-002', 'CL-003', 'CL-004', 'CL-005', 'CL-006', 'CL-007', 'CL-008', 'CL-009', 'CL-010']"
+  },
+  "TC02": {
+    "result": "PASS",
+    "evidence": "['CL-001']"
+  },
+  "TC03": {
+    "result": "PASS",
+    "evidence": "['CL-010']"
+  },
+  "TC04": {
+    "result": "PASS",
+    "evidence": "name=['CL-003']; id=['CL-007']"
+  },
+  "TC05": {
+    "result": "PASS",
+    "evidence": "{'Thiết kế website': 4, 'Bảo trì website': 2, 'Xây dựng ứng dụng web': 4}"
+  },
+  "TC06": {
+    "result": "PASS",
+    "evidence": "{'Mới': 3, 'Đang xử lý': 4, 'Hoàn thành': 3}"
+  },
+  "TC07": {
+    "result": "PASS",
+    "evidence": "['CL-008']"
+  },
+  "TC08": {
+    "result": "PASS",
+    "evidence": "Không tìm thấy yêu cầu phù hợp\n\nThử tên, mã yêu cầu khác hoặc đặt lại bộ lọc."
+  },
+  "TC09": {
+    "result": "PASS",
+    "evidence": "['4.500.000\\xa0₫', '3.500.000\\xa0₫', '8.500.000\\xa0₫', '1.500.000\\xa0₫', '6.800.000\\xa0₫', '4.200.000\\xa0₫', '7.900.000\\xa0₫', '1.200.000\\xa0₫', '5.500.000\\xa0₫', '6.200.000\\xa0₫']"
+  },
+  "TC10": {
+    "result": "PASS",
+    "evidence": "{'viewport': 1440, 'scroll': 1440, 'body': 1440, 'out': [], 'controls': [44, 44, 44, 44], 'rows': 10}"
+  },
+  "TC11": {
+    "result": "PASS",
+    "evidence": "{'viewport': 768, 'scroll': 768, 'body': 768, 'out': [], 'controls': [44, 44, 44, 44], 'rows': 10}"
+  },
+  "TC12": {
+    "result": "PASS",
+    "evidence": "{'viewport': 390, 'scroll': 390, 'body': 390, 'out': [], 'controls': [44, 44, 44, 44], 'rows': 10}"
+  },
+  "TC13": {
+    "result": "PASS",
+    "evidence": "{1440: {'viewport': 1440, 'scroll': 1440, 'body': 1440, 'out': [], 'controls': [44, 44, 44, 44], 'rows': 10}, 768: {'viewport': 768, 'scroll': 768, 'body': 768, 'out': [], 'controls': [44, 44, 44, 44], 'rows': 10}, 390: {'viewport': 390, 'scroll': 390, 'body': 390, 'out': [], 'controls': [44, 44, 44, 44], 'rows': 10}, 320: {'viewport': 320, 'scroll': 320, 'body': 320, 'out': [], 'controls': [44, 44, 44, 44], 'rows': 10}}"
+  },
+  "TC14": {
+    "result": "PASS",
+    "evidence": "order=['skip-link', 'search', 'service', 'status', 'reset']; keyboard search=['CL-001']; reset count=10"
+  },
+  "TC15": {
+    "result": "PASS",
+    "evidence": "[True, True, True, True, True]"
+  },
+  "TC16": {
+    "result": "PASS",
+    "evidence": "[{'id': 'search', 'labels': ['Tên khách hàng hoặc mã yêu cầu']}, {'id': 'service', 'labels': ['Loại dịch vụ']}, {'id': 'status', 'labels': ['Trạng thái']}]"
+  },
+  "TC17": {
+    "result": "PASS",
+    "evidence": "['Hoàn thành', 'Mới', 'Đang xử lý']"
+  },
+  "TC18": {
+    "result": "PASS",
+    "evidence": "[]"
+  },
+  "TC19": {
+    "result": "NOT RUN",
+    "evidence": "In-memory test saw no outgoing requests: []; original linked resource loading not verified. Source reviewed separately."
+  },
+  "TC20": {
+    "result": "PASS",
+    "evidence": "Filesystem check: three files and correct relative references; loading not verified."
+  }
+}

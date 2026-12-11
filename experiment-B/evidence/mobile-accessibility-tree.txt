@@ -1,0 +1,69 @@
+- table "Danh sách yêu cầu":
+  - rowgroup:
+    - row "Mã yêu cầu Khách hàng Loại dịch vụ Kinh phí dự kiến (VND) Trạng thái":
+      - columnheader "Mã yêu cầu"
+      - columnheader "Khách hàng"
+      - columnheader "Loại dịch vụ"
+      - columnheader "Kinh phí dự kiến (VND)"
+      - columnheader "Trạng thái"
+  - rowgroup:
+    - row "CL-001 Nguyễn Minh An Thiết kế website 4.500.000 ₫ Mới":
+      - cell "CL-001"
+      - cell "Nguyễn Minh An"
+      - cell "Thiết kế website"
+      - cell "4.500.000 ₫"
+      - cell "Mới"
+    - row "CL-002 Lê Thảo Vy Thiết kế website 3.500.000 ₫ Đang xử lý":
+      - cell "CL-002"
+      - cell "Lê Thảo Vy"
+      - cell "Thiết kế website"
+      - cell "3.500.000 ₫"
+      - cell "Đang xử lý"
+    - row "CL-003 Đặng Hoàng Phúc Xây dựng ứng dụng web 8.500.000 ₫ Đang xử lý":
+      - cell "CL-003"
+      - cell "Đặng Hoàng Phúc"
+      - cell "Xây dựng ứng dụng web"
+      - cell "8.500.000 ₫"
+      - cell "Đang xử lý"
+    - row "CL-004 Bùi Ngọc Mai Bảo trì website 1.500.000 ₫ Đang xử lý":
+      - cell "CL-004"
+      - cell "Bùi Ngọc Mai"
+      - cell "Bảo trì website"
+      - cell "1.500.000 ₫"
+      - cell "Đang xử lý"
+    - row "CL-005 Trần Gia Huy Xây dựng ứng dụng web 6.800.000 ₫ Mới":
+      - cell "CL-005"
+      - cell "Trần Gia Huy"
+      - cell "Xây dựng ứng dụng web"
+      - cell "6.800.000 ₫"
+      - cell "Mới"
+    - row "CL-006 Hoàng Khánh Linh Thiết kế website 4.200.000 ₫ Hoàn thành":
+      - cell "CL-006"
+      - cell "Hoàng Khánh Linh"
+      - cell "Thiết kế website"
+      - cell "4.200.000 ₫"
+      - cell "Hoàn thành"
+    - row "CL-007 Đỗ Thanh Bình Xây dựng ứng dụng web 7.900.000 ₫ Đang xử lý":
+      - cell "CL-007"
+      - cell "Đỗ Thanh Bình"
+      - cell "Xây dựng ứng dụng web"
+      - cell "7.900.000 ₫"
+      - cell "Đang xử lý"
+    - row "CL-008 Phạm Thu Hà Bảo trì website 1.200.000 ₫ Hoàn thành":
+      - cell "CL-008"
+      - cell "Phạm Thu Hà"
+      - cell "Bảo trì website"
+      - cell "1.200.000 ₫"
+      - cell "Hoàn thành"
+    - row "CL-009 Vũ Hải Yến Thiết kế website 5.500.000 ₫ Mới":
+      - cell "CL-009"
+      - cell "Vũ Hải Yến"
+      - cell "Thiết kế website"
+      - cell "5.500.000 ₫"
+      - cell "Mới"
+    - row "CL-010 Võ Quốc Nam Xây dựng ứng dụng web 6.200.000 ₫ Hoàn thành":
+      - cell "CL-010"
+      - cell "Võ Quốc Nam"
+      - cell "Xây dựng ứng dụng web"
+      - cell "6.200.000 ₫"
+      - cell "Hoàn thành"
